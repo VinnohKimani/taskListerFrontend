@@ -3,7 +3,7 @@ import { toast } from "react-toastify";
 import { BASE_URL } from "../utils";
 import AddTask from "./addTask";
 
-const tasks = () => {
+const Tasks = () => {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const token = localStorage.getItem("token");
@@ -57,4 +57,4 @@ const tasks = () => {
   );
 };
 
-export default tasks;
+export default Tasks;

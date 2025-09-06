@@ -6,6 +6,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import SignupPage from "./Pages/signupPage";
 import LoginPage from "./Pages/loginPage";
+import TasksPage from "./Pages/TasksPage";
 
 const routes = createBrowserRouter([
   {
@@ -15,6 +16,10 @@ const routes = createBrowserRouter([
   {
     path: "/login",
     element: <LoginPage />,
+  },
+  {
+    path: "/tasks",
+    element: <TasksPage />,
   },
 ]);
 
