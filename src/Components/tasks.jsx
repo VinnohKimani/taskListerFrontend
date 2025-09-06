@@ -15,7 +15,7 @@ const Tasks = () => {
         const res = await fetch(`${BASE_URL}/tasks`, {
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Beare ${token}`,
+            Authorization: `Bearer ${token}`,
           },
         });
         if (!res.ok) throw new Error("Failed to Get tasks");
@@ -39,21 +39,20 @@ const Tasks = () => {
   };
   const handleUpdatedTask = (updated) => {
     setTasks((prev) =>
-      prev.map((task) => (task.id !== updated.id ? updated : task))
+      prev.map((task) => (task.id == updated.id ? updated : task))
     );
   };
   const handleDeletedTaks = (id) => {
     setTasks((prev) => prev.filter((task) => task.id !== id));
-    if (loading) return <p className="text-center mt-6">Loading tasks...</p>;
   };
 
   return (
-    <div className="max-w-2xl mx-auto mt-10 p-6 bg-amber-100 shadow-lg rounded-2xl">
-      <h1 className="test-2xl text-black font-bold mb-4 text-center">
+    <div className="max-w-2xl mx-auto mt-10 p-6 bg-amber-200 shadow-lg rounded-2xl">
+      <h1 className="text-2xl text-black font-bold mb-4 text-center">
         {" "}
         My Tasks
       </h1>
-      <AddTask onAddedTask={handleAddedTask} />
+      <AddTask onTaskAdded={handleAddedTask} />
       {tasks.length === 0 ? (
         <p className="text-black text-center">No task found</p>
       ) : (
@@ -62,7 +61,7 @@ const Tasks = () => {
             <UpdateTask
               key={task.id}
               task={task}
-              onUpdateTask={handleUpdatedTask}
+              onUpdatedTask={handleUpdatedTask}
               onDeleteTask={handleDeletedTaks}
             />
           ))}

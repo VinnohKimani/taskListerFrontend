@@ -25,7 +25,7 @@ const EditTask = ({ task, onUpdatedTask }) => {
       const data = await res.json();
 
       if (!res.ok) throw new Error(data.message || "Failed to Edit Task");
-      onUpdatedTask(data.task);
+      onUpdatedTask(data.task || data);
       toast.success("Task Editted");
       setIsEditing(false);
     } catch (err) {

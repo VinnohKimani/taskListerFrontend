@@ -2,7 +2,7 @@ import { toast } from "react-toastify";
 import { BASE_URL } from "../utils";
 import { CheckSquare, Square } from "lucide-react";
 
-const MarkTaskComplete = (task, onUpdatedTask) => {
+const MarkTaskComplete = ({ task, onUpdatedTask }) => {
   const token = localStorage.getItem("token");
 
   const markComplete = async () => {
@@ -17,10 +17,6 @@ const MarkTaskComplete = (task, onUpdatedTask) => {
       });
       if (!res.ok) throw new Error("Failed to mark task as completed");
       const updatedData = await res.json();
-      if (!res.ok)
-        throw new Error(
-          updatedData.message || "Failed to mark task as completed"
-        );
       onUpdatedTask(updatedData.task);
     } catch (err) {
       toast.error(err.message);

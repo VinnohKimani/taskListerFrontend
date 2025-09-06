@@ -29,20 +29,16 @@ const SignupForm = () => {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      newErrors.email("Invalid email format");
-      return;
+      newErrors.email = "Invalid email format";
     }
     const passwordRegex =
       /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
     if (!passwordRegex.test(password)) {
-      newErrors.password(
-        "Password must be at least 8 characters, include uppercase, lowercase, number, and special character"
-      );
-      return;
+      newErrors.password =
+        "Password must be at least 8 characters, include uppercase, lowercase, number, and special character";
     }
     if (password !== confirmPassword) {
-      newErrors.confirmPassword("Passords don't match");
-      return;
+      newErrors.confirmPassword = "Passords don't match";
     }
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
@@ -72,7 +68,7 @@ const SignupForm = () => {
         autoClose: 3000,
       });
 
-      navigate("/task");
+      navigate("/tasks");
     } catch (err) {
       toast.error("Signup error: " + err.message);
     }

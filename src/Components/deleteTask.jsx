@@ -2,7 +2,7 @@ import { toast } from "react-toastify";
 import { BASE_URL } from "../utils";
 import { Trash2 } from "lucide-react";
 
-const DeleteTask = ({ task, onDeltedTask }) => {
+const DeleteTask = ({ task, onDeletedTask }) => {
   const token = localStorage.getItem("token");
 
   const deleteTask = async () => {
@@ -14,7 +14,7 @@ const DeleteTask = ({ task, onDeltedTask }) => {
         },
       });
       if (!res.ok) throw new Error("Failed to delete task");
-      onDeltedTask(task.id);
+      onDeletedTask(task.id);
       toast.success("Task deleted successfully");
     } catch (err) {
       toast.error(err.message);
@@ -36,7 +36,7 @@ const DeleteTask = ({ task, onDeltedTask }) => {
               Yes
             </button>
             <button
-              onClick={{ closeToast }}
+              onClick={closeToast}
               className="bg-gray-300 px-2 py-1 rounded"
             >
               No

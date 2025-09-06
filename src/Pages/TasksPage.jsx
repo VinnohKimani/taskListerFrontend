@@ -1,10 +1,12 @@
-import React from 'react'
-import Tasks from '../Components/tasks'
+import React from "react";
+import Tasks from "../Components/tasks";
 
 const TasksPage = () => {
   return (
-    <div><Tasks/></div>
-  )
-}
+    <div>
+      <Tasks />
+    </div>
+  );
+};
 
-export default TasksPage
+export default TasksPage;

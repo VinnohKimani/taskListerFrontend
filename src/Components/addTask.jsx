@@ -2,7 +2,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { BASE_URL } from "../utils";
 
-const AddTask = () => {
+const AddTask = ({ onTaskAdded }) => {
   const [task, setTask] = useState("");
   const token = localStorage.getItem("token");
 
@@ -11,14 +11,14 @@ const AddTask = () => {
     if (!task.trim()) return toast.error("Task cannot be empty");
     try {
       const res = await fetch(`${BASE_URL}/tasks`, {
-        methd: "POST",
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ task }),
       });
-      if (!res.ok) throw new Errro("Failed to add task");
+      if (!res.ok) throw new Error("Failed to add task");
       const data = await res.json();
       const newTask = data.task || data;
       onTaskAdded(newTask);
@@ -39,13 +39,13 @@ const AddTask = () => {
         <input
           type="text"
           value={task}
-          onChange={(e) => setTask(e.targe.value)}
+          onChange={(e) => setTask(e.target.value)}
           placeholder="Enter new task..."
           className="flex-grow px-3 py-2 border border-black rounded-lg"
         />
         <button
           type="submit"
-          className="px-4 py-2 bg-amber-300 text-white hover:bg-amber-500"
+          className="px-4 py-2 bg-amber-300 text-black rounded-lg hover:bg-amber-500"
         >
           {" "}
           Add
