@@ -79,7 +79,7 @@ const SignupForm = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen  bg-amber-100">
+    <div className="flex items-center justify-center min-h-screen  bg-amber-200">
       <div className=" bg-white rounded-2xl shadow-2xl w-full p-6 max-w-md">
         <h1 className="text-2xl sm:text-3xl font-bold text-black mb-3">
           Create an Account
@@ -187,7 +187,7 @@ const SignupForm = () => {
           </div>
           <button
             type="submit"
-            className="w-full py-2 px-4 bg-amber-200 hover:bg-amber-500 text-black rounded-lg shadow-md font-medium"
+            className="w-full py-2 px-4 bg-amber-300 hover:bg-amber-500 text-black rounded-lg shadow-md font-medium"
           >
             Create Account
           </button>
