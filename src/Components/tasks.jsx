@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { BASE_URL } from "../utils";
 import AddTask from "./addTask";
+import UpdateTask from "./updateTask";
 
 const Tasks = () => {
   const [tasks, setTasks] = useState([]);
@@ -53,6 +54,20 @@ const Tasks = () => {
         My Tasks
       </h1>
       <AddTask onAddedTask={handleAddedTask} />
+      {tasks.length === 0 ? (
+        <p className="text-black text-center">No task found</p>
+      ) : (
+        <ul className="space-y-3">
+          {tasks.map((task) => (
+            <UpdateTask
+              key={task.id}
+              task={task}
+              onUpdateTask={handleUpdatedTask}
+              onDeleteTask={handleDeletedTaks}
+            />
+          ))}
+        </ul>
+      )}
     </div>
   );
 };
