@@ -9,8 +9,13 @@ import LoginPage from "./Pages/loginPage";
 import TasksPage from "./Pages/TasksPage";
 import ProtectedRoutes from "./Components/protectedRoutes";
 import AdminPage from "./Pages/AdminPage";
+import LandingPage from "./Pages/LandingPage";
 
 const routes = createBrowserRouter([
+  {
+    path: "/",
+    element: <LandingPage />,
+  },
   {
     path: "/signup",
     element: <SignupPage />,
