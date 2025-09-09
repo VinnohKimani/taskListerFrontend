@@ -20,6 +20,7 @@ const Tasks = () => {
         });
         if (!res.ok) throw new Error("Failed to Get tasks");
         const data = await res.json();
+        setTasks(data.sort((a, b) => b.id - a.id));
         setTasks(data);
       } catch (error) {
         toast.error(error.message);
