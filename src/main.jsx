@@ -45,7 +45,7 @@ const routes = createBrowserRouter([
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ToastContainer position="top-right" />
+    <ToastContainer position="top-right"/>
     <RouterProvider router={routes} />
   </StrictMode>
 );
