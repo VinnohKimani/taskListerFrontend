@@ -1,15 +1,25 @@
-import { Navigate } from "react-router-dom"
+import { Navigate } from "react-router-dom";
 
 const ProtectedRoutes = ({ children, allowedRole }) => {
-    const token = localStorage.getItem("token")
-    const user = JSON.parse(localStorage.getItem("user") || "{}")
+  const token = localStorage.getItem("token");
+  const storedUser = localStorage.getItem("user");
 
-    if (!token) {
-        return <Navigate to="/login"/>
-    }
-    if (allowedRole && !allowedRole.includes(user.role)) {
-         <Navigate to="/tasks"/>
-    }
-    return children
-}
+  let user = null;
+  try {
+    user = storedUser ? JSON.parse(storedUser) : null;
+  } catch (e) {
+    user = null;
+  }
+
+  if (!token) {
+    return <Navigate to="/login" />;
+  }
+
+  if (allowedRole && (!user || !allowedRole.includes(user.role))) {
+    return <Navigate to="/tasks" />;
+  }
+
+  return children;
+};
+
 export default ProtectedRoutes;

@@ -22,7 +22,7 @@ const LandingPage = () => {
       </header>
       <div className="flex items-center justify-center min-h-screen bg-amber-200">
         <div className="text-center max-w-xl p-5">
-          <p className="font-black text-2xl text-black mb-4">
+          <p className=" font-bold text-2xl  text-amber-700 mb-4">
             Nothing is as satisfying as laying down to sleep with tomorrow
             already mapped out.
           </p>
