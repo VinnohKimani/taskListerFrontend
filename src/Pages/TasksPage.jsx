@@ -5,10 +5,19 @@ import Footer from "../Components/Footer";
 
 const TasksPage = () => {
   return (
-    <div>
-      <Header/>
-      <Tasks />
-      <Footer/>
+    <div className="flex flex-col min-h-screen">
+      <header>
+        {" "}
+        <Header />
+      </header>
+      <main className="flex-grow">
+        {" "}
+        <Tasks />
+      </main>
+      <footer>
+        {" "}
+        <Footer />
+      </footer>
     </div>
   );
 };

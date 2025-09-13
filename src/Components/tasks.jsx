@@ -48,7 +48,7 @@ const Tasks = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto  p-6 bg-amber-200 shadow-lg rounded-2xl">
+    <div className="max-w-2xl mx-auto mt-10 p-6 bg-amber-200 shadow-lg rounded-2xl">
       <h1 className="text-2xl text-black font-bold mb-4 text-center">
         {" "}
         My Tasks
