@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 import { BASE_URL } from "../utils";
 import AddTask from "./addTask";
 import UpdateTask from "./updateTask";
 
 const Tasks = () => {
   const [tasks, setTasks] = useState([]);
-  const [loading, setLoading] = useState(true);
   const token = localStorage.getItem("token");
+  const navigate = useNavigate;
 
   useEffect(() => {
     const fetchTasks = async () => {
@@ -18,20 +19,21 @@ const Tasks = () => {
             Authorization: `Bearer ${token}`,
           },
         });
-        if (!res.ok) throw new Error("Failed to Get tasks");
+        if (res.status === 401) {
+          localStorage.removeItem("token");
+          toast.error("Session expired. Please log in again.");
+          navigate("/login");
+          return;
+        }
         const data = await res.json();
         setTasks(data.sort((a, b) => b.id - a.id));
-        setTasks(data);
       } catch (error) {
         toast.error(error.message);
-      } finally {
-        setLoading(false);
       }
     };
     if (token) fetchTasks();
     else {
       toast.error("You must log in first");
-      setLoading(false);
     }
   }, [token]);
 
@@ -40,7 +42,7 @@ const Tasks = () => {
   };
   const handleUpdatedTask = (updated) => {
     setTasks((prev) =>
-      prev.map((task) => (task.id == updated.id ? updated : task))
+      prev.map((task) => (task.id === updated.id ? updated : task))
     );
   };
   const handleDeletedTaks = (id) => {
